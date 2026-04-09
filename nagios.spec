@@ -13,7 +13,7 @@ Summary(pl.UTF-8):	Program do monitorowania serwerów/usług/sieci
 Summary(pt_BR.UTF-8):	Programa para monitoração de máquinas e serviços
 Name:		nagios
 Version:	4.5.11
-Release:	5
+Release:	6
 License:	GPL v2+
 Group:		Networking
 # https://www.nagios.org/downloads/nagios-core/thanks/?product_download=nagioscore-source
@@ -49,6 +49,7 @@ Patch8:		archivelog-timeformat.patch
 
 Patch10:	system-jquery.patch
 Patch11:	%{name}-resilient-refresh.patch
+Patch12:	%{name}-search-service.patch
 URL:		https://www.nagios.org/projects/nagios-core/
 BuildRequires:	autoconf
 BuildRequires:	automake
@@ -267,6 +268,7 @@ mv %{name}-%{version}/* .
 
 %patch -P10 -p1
 %patch -P11 -p1
+%patch -P12 -p1
 
 find -name .cvsignore -o -name .gitignore | xargs rm
 
