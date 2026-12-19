@@ -12,13 +12,13 @@ Summary:	Open Source host, service and network monitoring program
 Summary(pl.UTF-8):	Program do monitorowania serwerów/usług/sieci
 Summary(pt_BR.UTF-8):	Programa para monitoração de máquinas e serviços
 Name:		nagios
-Version:	4.5.14
+Version:	4.5.15
 Release:	1
 License:	GPL v2+
 Group:		Networking
 # https://www.nagios.org/downloads/nagios-core/thanks/?product_download=nagioscore-source
 Source0:	https://assets.nagios.com/downloads/nagioscore/releases/%{name}-%{version}.tar.gz
-# Source0-md5:	fbed55b626ef6fd4aa5469e923445317
+# Source0-md5:	de76d5f1cd337a733faf335c09fc9319
 Source1:	%{name}-apache.conf
 Source2:	%{name}.init
 Source3:	%{name}.sysconfig
@@ -214,12 +214,12 @@ Requires:	nagios-theme
 Suggests:	nagios-theme-classicui
 Suggests:	nagios-theme-exfoliation
 Suggests:	nagios-theme-nuvola
-Conflicts:	nagios-theme-default < %{version}-%{release}
-Conflicts:  nagios-theme-default > %{version}-%{release}
+Obsoletes:	nagios-theme-default < 3.3.1-1.4
 Conflicts:	nagios-theme-classicui < %{version}-%{release}
 Conflicts:	nagios-theme-classicui > %{version}-%{release}
+Conflicts:	nagios-theme-default < %{version}-%{release}
+Conflicts:	nagios-theme-default > %{version}-%{release}
 Conflicts:	nagios-theme-exfoliation < %{version}
-Obsoletes:	nagios-theme-default < 3.3.1-1.4
 BuildArch:	noarch
 
 %description theme-default
