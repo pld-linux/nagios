@@ -1,0 +1,16 @@
+Full-width banner while notifications are globally disabled; the small
+line in the info box is easy to miss.
+
+--- a/cgi/cgiutils.c	2026-12-20 11:32:09.130346253 +0100
++++ b/cgi/cgiutils.c	2026-12-20 11:32:18.473333333 +0100
+@@ -1911,6 +1911,10 @@
+ 
+ 	if(type == SSI_HEADER) {
+ 		printf("\n<!-- Produced by Nagios (https://www.nagios.org).  Copyright (c) 1999-2007 Ethan Galstad. -->\n");
++		/* only where cgi_init() already read the program status: reading it here
++		   would hide a read error from the "Could not read program status" warning */
++		if(program_status_has_been_read == TRUE && enable_notifications == FALSE)
++			printf("<DIV STYLE='background:#d00;color:#fff;font-size:150%%;font-weight:bold;text-align:center;padding:0.4em;margin-bottom:0.5em'>MAINTENANCE: all notifications are disabled - nobody is being notified</DIV>\n");
+ 		include_ssi_file(common_ssi_file);
+ 		include_ssi_file(cgi_ssi_file);
+ 		}
