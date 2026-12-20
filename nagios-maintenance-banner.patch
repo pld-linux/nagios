@@ -1,8 +1,8 @@
-Full-width banner while notifications are globally disabled; the small
-line in the info box is easy to miss.
+Make global maintenance (notifications disabled) hard to miss: a sticky
+banner on CGI pages and a box in the side menu, which is never reloaded.
 
---- a/cgi/cgiutils.c	2026-12-20 11:32:09.130346253 +0100
-+++ b/cgi/cgiutils.c	2026-12-20 11:32:18.473333333 +0100
+--- a/cgi/cgiutils.c	2026-12-20 12:12:50.036666666 +0100
++++ b/cgi/cgiutils.c	2026-12-20 12:12:56.411046421 +0100
 @@ -1911,6 +1911,10 @@
  
  	if(type == SSI_HEADER) {
@@ -10,7 +10,31 @@ line in the info box is easy to miss.
 +		/* only where cgi_init() already read the program status: reading it here
 +		   would hide a read error from the "Could not read program status" warning */
 +		if(program_status_has_been_read == TRUE && enable_notifications == FALSE)
-+			printf("<DIV STYLE='background:#d00;color:#fff;font-size:150%%;font-weight:bold;text-align:center;padding:0.4em;margin-bottom:0.5em'>MAINTENANCE: all notifications are disabled - nobody is being notified</DIV>\n");
++			printf("<DIV STYLE='position:sticky;top:0;z-index:100;background:#d00;color:#fff;font-size:150%%;font-weight:bold;text-align:center;padding:0.4em;margin-bottom:0.5em'>MAINTENANCE: all notifications are disabled - nobody is being notified</DIV>\n");
  		include_ssi_file(common_ssi_file);
  		include_ssi_file(cgi_ssi_file);
  		}
+--- a/html/side.php	2026-12-09 16:49:10.000000000 +0100
++++ b/html/side.php	2026-12-20 12:12:56.411754518 +0100
+@@ -25,6 +25,21 @@
+ 	<a href="https://www.nagios.org" target="_blank"><div class="fulllogo nagioslogo"></div></a>
+ </div>
+ 
++<div id="maintenance" style="display:none;background:#d00;color:#fff;font-weight:bold;text-align:center;padding:0.4em;margin:0.5em 0">MAINTENANCE<br>notifications disabled</div>
++<script type="text/javascript">
++// this frame is never reloaded, so poll the global notification switch
++function check_maintenance() {
++	fetch('<?php echo $cfg["cgi_base_url"];?>/statusjson.cgi?query=programstatus', {credentials: 'same-origin'})
++		.then(function(r) { return r.json(); })
++		.then(function(s) {
++			document.getElementById('maintenance').style.display =
++				s.data.programstatus.enable_notifications === false ? 'block' : 'none';
++		});
++}
++check_maintenance();
++setInterval(check_maintenance, 30000);
++</script>
++
+ <div class="navsection">
+ 	<div class="navsectiontitle">General</div>
+ 	<div class="navsectionlinks">
