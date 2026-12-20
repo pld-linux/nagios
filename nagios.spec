@@ -13,7 +13,7 @@ Summary(pl.UTF-8):	Program do monitorowania serwerów/usług/sieci
 Summary(pt_BR.UTF-8):	Programa para monitoração de máquinas e serviços
 Name:		nagios
 Version:	4.5.15
-Release:	1
+Release:	2
 License:	GPL v2+
 Group:		Networking
 # https://www.nagios.org/downloads/nagios-core/thanks/?product_download=nagioscore-source
@@ -32,7 +32,8 @@ Source7:	http://www.google.com/mapfiles/marker.png
 # Source7-md5:	edefef4bdfc29e1c953694651f05b466
 Source8:	googlemap.js
 Source9:	%{name}wall.php
-#Patch100:	%{name}-git.patch
+Source10:	%{name}-maintenance.sh
+#Patch100:	%%{name}-git.patch
 # Patch100-md5:	56f785241d0ed9fe51a8170b9dd50272
 
 Patch0:		%{name}-resources.patch
@@ -349,6 +350,7 @@ install -d $RPM_BUILD_ROOT{/etc/{sysconfig,rc.d/init.d},%{_webapps}/%{_webapp}} 
 	COMMAND_OPTS=""
 
 install -p %{SOURCE2} $RPM_BUILD_ROOT/etc/rc.d/init.d/%{name}
+install -p %{SOURCE10} $RPM_BUILD_ROOT%{_sbindir}/%{name}-maintenance
 cp -p %{SOURCE3} $RPM_BUILD_ROOT/etc/sysconfig/%{name}
 
 # install templated configuration files
@@ -508,6 +510,7 @@ EOF
 
 %attr(755,root,root) %{_sbindir}/%{name}
 %attr(755,root,root) %{_sbindir}/nagiostats
+%attr(755,root,root) %{_sbindir}/%{name}-maintenance
 %dir %{_libdir}/%{name}/brokers
 
 %attr(770,root,nagcmd) %dir %{_var}/log/%{name}
