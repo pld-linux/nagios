@@ -10,7 +10,7 @@ banner on CGI pages and a box in the side menu, which is never reloaded.
 +		/* only where cgi_init() already read the program status: reading it here
 +		   would hide a read error from the "Could not read program status" warning */
 +		if(program_status_has_been_read == TRUE && enable_notifications == FALSE)
-+			printf("<DIV STYLE='position:sticky;top:0;z-index:100;background:#d00;color:#fff;font-size:150%%;font-weight:bold;text-align:center;padding:0.4em;margin-bottom:0.5em'>MAINTENANCE: all notifications are disabled - nobody is being notified</DIV>\n");
++			printf("<DIV STYLE='position:sticky;top:0;z-index:100;background:#d00;color:#fff;font-size:150%%;font-weight:bold;text-align:center;padding:0.4em;margin-bottom:0.5em'>MAINTENANCE: all notifications are disabled</DIV>\n");
  		include_ssi_file(common_ssi_file);
  		include_ssi_file(cgi_ssi_file);
  		}
